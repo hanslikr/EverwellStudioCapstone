@@ -1,0 +1,143 @@
+
+<!-- Sources/Guides utilized
+http://madheadspa.com/pages/mad-head-spa-client-consent-acknowledgment-form 
+https://developer.mozilla.org/en-US/docs/Web/HTML/Element/form
+https://developer.mozilla.org/en-US/docs/Web/HTML/Element/input
+https://developer.mozilla.org/en-US/docs/Web/HTML/Element/textarea
+
+The head and scalp consent form will be here. These completed forms will go to the Java BE and be saved in MySQL-->
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Everwell - Head & Scalp Consent</title>
+</head>
+<body>
+    <!-- heading and business name. -->
+    <header>
+        <h1>Everwell Wellness Studio</h1>
+        <p>Feel Better. Be Better.</p>
+    </header>
+
+    <!-- title for consent form. -->
+    <main>
+        <h2>Head & Scalp Treatment Consent Form</h2>
+
+        <form id="consentForm">
+            
+            <!-- form to collect customer info and consent for treatment. -->
+
+            <h3>Customer Information</h3>
+
+            <!-- customer info needed to connect the form to an existing account. -->
+            <label for="customerId">Customer ID:</label>
+            <input type="number" id="customerId" name="customerId" required>
+
+            <br><br>
+
+            <!-- date of service -->
+            <label for="serviceDate">Service Date:</label>
+            <input type="date" id="serviceDate" name="serviceDate" required>
+
+            <br><br>
+            <!-- specific health/scalp questions -->
+            <h3>Health & Scalp Information</h3>
+
+            <label for="scalpConcerns">What concerns would you like addressed?</label>
+            <textarea id="scalpConcerns" name="scalpConcerns"></textarea>
+
+            <br><br>
+            <!-- scalp conditions -->
+            <label>Do you have any scalp conditions?</label>
+            <select name="scalpConditions" required>
+                <option value="">Select an option</option>
+                <option value="No">No</option>
+                <option value="Yes">Yes</option>
+            </select>
+
+            <br><br>
+            <!-- allergies -->
+            <label for="allergies">Do you have any allergies or product sensitivities?</label>
+            <textarea id="allergies" name="allergies"></textarea>
+
+            <br><br>
+            <!-- medications -->
+            <label for="medications">Are you currently taking any medications?</label>
+            <textarea id="medications" name="medications"></textarea>
+
+            <br><br>
+            <!-- any other health issues/important info -->
+            <label for="additionalInformation">Additional health information:</label>
+            <textarea id="additionalInformation" name="additionalInformation"></textarea>
+
+            <br><br>
+            <!-- acknowledgment and consent section -->
+            <h3>Consent & Acknowledgment</h3>
+
+            <p>
+                I understand that head and scalp treatments are intended
+                for relaxation and wellness purposes. I agree to communicate
+                any discomfort, sensitivities, or concerns to the service
+                provider during treatment.
+            </p>
+            <!-- checkbox to confirm they have read/all is true -->
+            <label>
+                <input type="checkbox" name="acknowledgment"
+                       value="Yes" required>
+                I have provided accurate information and acknowledge
+                the information above.
+            </label>
+
+            <br><br>
+            <!-- electronically sign- Potential improvement- ability to use a signing block in the future to capture real signatures for the forms-->
+            <label for="signature">Customer Typed Signature:</label>
+            <input type="text" id="signature" name="signature" required>
+
+            <br><br>
+            <!-- submit button -->
+            <button type="submit">Submit Consent Form</button>
+
+        </form>
+
+        <p id="consentMessage"></p>
+
+    </main>
+
+<script>
+    // get the consent form and message area.
+    const form = document.getElementById("consentForm");
+    const message = document.getElementById("consentMessage");
+
+    // check when the customer submits the consent form.
+    form.addEventListener("submit", async function(event) {
+        event.preventDefault();
+
+        // collect finished consent form info.
+        const formData = new FormData(form);
+
+        // send the consent info to the Java server.
+        try {
+            const response = await fetch("/consent", {
+                method: "POST",
+                body: new URLSearchParams(formData)
+            });
+
+            const result = await response.text();
+
+            // display confirmation or error message.
+            message.textContent = result;
+
+            if (response.ok) {
+                form.reset();
+            }
+
+        } catch (error) {
+            message.textContent = "Form Error. Please try again.";
+        }
+    });
+</script>
+
+</body>
+</html>
