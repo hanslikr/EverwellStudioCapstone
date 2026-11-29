@@ -27,9 +27,9 @@ public class WebsiteServer {
 
     public static void main(String[] args) throws IOException {
 
-        // web server on port 8080
+        // web server on port 8081
         HttpServer server = HttpServer.create(
-                new InetSocketAddress(8080), 0);
+                new InetSocketAddress(8081), 0);
 
         // show website the website when someone visits homepage
         server.createContext("/", exchange -> {
@@ -161,8 +161,7 @@ public class WebsiteServer {
                 }
 
                 // collect the customer's answers together.
-                String formResponses = "Service Date: " + serviceDate
-                        + "\nScalp Concerns: " + scalpConcerns
+                String formResponses = "Scalp Concerns: " + scalpConcerns
                         + "\nScalp Conditions: " + scalpConditions
                         + "\nAllergies: " + allergies
                         + "\nMedications: " + medications
@@ -201,6 +200,6 @@ public class WebsiteServer {
         // start web server.
         server.start();
 
-        System.out.println("Website is running at http://localhost:8080");
+        System.out.println("Website is running at http://localhost:8081");
     }
 }
