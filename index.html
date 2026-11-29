@@ -28,9 +28,27 @@ Want to use javascript to handle the submission of the registration form which c
         <h2>Our Services</h2>
         <p>Explore our massage offerings as well as our head and scalp treatments.</p>
 
+        <h2>Consent Forms</h2>
+        <p>Complete the consent form for your scheduled service below:</p>
+
+        <a href="/consent.html">
+            <button type="button"> Head & Scalp Service Consent Form</button>
+        </a>
+<br></br>
+        <a href="/massage-consent.html">
+            <button type="button"> Massage Therapy Consent Form</button>
+        </a>
+
+        <br></br>
+
         <!-- customers to view their membership details and rewards here. -->
         <h2>Memberships</h2>
         <p>Access your membership information and rewards.</p>
+
+        <!-- link to the customer and employee dashboard. -->
+        <a href="/dashboard.html">
+            <button type="button">Everwell Dashboard</button>
+        </a>
 
         <!-- registration section for new accounts. -->
         <section>
@@ -42,6 +60,7 @@ Want to use javascript to handle the submission of the registration form which c
 
                 <!-- customer information needed for the accounts- name- email- address- dob. -->
                 <!-- TODO ADD PHONE NUMBER -->
+                <!-- TODO ADD ADDRESS -->
                   
                 <label for="firstName">First Name:</label>
                 <input type="text" id="firstName" name="firstName" required>
@@ -64,6 +83,7 @@ Want to use javascript to handle the submission of the registration form which c
                 <br><br>
 
                 <!-- password and requirements- atleast 8 characters -->
+                 <!--TODO HASH PASSWORDS FOR SECURITY??????-->
                 <label for="password">Password:</label>
                 <input type="password" id="password" name="password"
                        minlength="8" required>

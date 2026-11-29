@@ -1,0 +1,145 @@
+<!-- Sources/Guides utilized
+https://developer.mozilla.org/en-US/docs/Web/HTML/Element/form
+https://developer.mozilla.org/en-US/docs/Web/HTML/Element/input
+https://developer.mozilla.org/en-US/docs/Web/HTML/Element/textarea
+
+The massage therapy consent form will collect customer information and
+send completed forms to the Java backend to be saved in MySQL.
+-->
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Everwell - Massage Therapy Consent</title>
+</head>
+<body>
+
+    <header>
+        <h1>Everwell Wellness Studio</h1>
+        <p>Feel Better. Be Better.</p>
+    </header>
+
+    <main>
+        <h2>Massage Therapy Consent Form</h2>
+
+        <form id="massageConsentForm">
+
+            <h3>Customer Information</h3>
+
+            <label for="customerId">Customer ID:</label>
+            <input type="number" id="customerId" name="customerId" required>
+
+            <br><br>
+
+            <label for="serviceDate">Service Date:</label>
+            <input type="date" id="serviceDate" name="serviceDate" required>
+
+            <br><br>
+
+            <h3>Health & Massage Information</h3>
+
+            <label for="massageConcerns">What concerns would you like addressed?</label>
+            <textarea id="massageConcerns" name="massageConcerns"></textarea>
+
+            <br><br>
+
+            <label for="areasToFocus">Are there any areas you would like the therapist to focus on?</label>
+            <textarea id="areasToFocus" name="areasToFocus"></textarea>
+
+            <br><br>
+
+            <label for="areasToAvoid">Are there any areas you do not want massaged?</label>
+            <textarea id="areasToAvoid" name="areasToAvoid"></textarea>
+
+            <br><br>
+
+            <label for="injuriesConditions">Do you have any injuries, pain, or medical conditions the therapist should know about?</label>
+            <textarea id="injuriesConditions" name="injuriesConditions"></textarea>
+
+            <br><br>
+
+            <label for="allergies">Do you have any allergies or product sensitivities?</label>
+            <textarea id="allergies" name="allergies"></textarea>
+
+            <br><br>
+
+            <label for="medications">Are you currently taking any medications?</label>
+            <textarea id="medications" name="medications"></textarea>
+
+            <br><br>
+
+            <label for="additionalInformation">Additional information:</label>
+            <textarea id="additionalInformation" name="additionalInformation"></textarea>
+
+            <br><br>
+
+            <h3>Consent & Acknowledgment</h3>
+
+            <p>
+                I understand that massage therapy is provided for relaxation
+                and wellness purposes. I agree to communicate any discomfort,
+                sensitivities, or concerns to the therapist during treatment.
+                I understand that I may request changes or stop the treatment
+                at any time.
+            </p>
+
+            <label>
+                <input type="checkbox" name="acknowledgment"
+                       value="Yes" required>
+                I have provided accurate information and acknowledge
+                the information above.
+            </label>
+
+            <br><br>
+
+            <label for="signature">Customer Typed Signature:</label>
+            <input type="text" id="signature" name="signature" required>
+
+            <br><br>
+
+            <button type="submit">Submit Consent Form</button>
+
+        </form>
+
+        <p id="consentMessage"></p>
+
+    </main>
+
+<script>
+    // get the massage consent form and message area.
+    const form = document.getElementById("massageConsentForm");
+    const message = document.getElementById("consentMessage");
+
+    // check when the customer submits the consent form.
+    form.addEventListener("submit", async function(event) {
+        event.preventDefault();
+
+        // collect finished consent form information.
+        const formData = new FormData(form);
+
+        // send the consent information to the Java server.
+        try {
+            const response = await fetch("/massage-consent", {
+                method: "POST",
+                body: new URLSearchParams(formData)
+            });
+
+            const result = await response.text();
+
+            // display confirmation or error message.
+            message.textContent = result;
+
+            if (response.ok) {
+                form.reset();
+            }
+
+        } catch (error) {
+            message.textContent = "Form Error. Please try again.";
+        }
+    });
+</script>
+
+</body>
+</html>

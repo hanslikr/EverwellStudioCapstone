@@ -65,6 +65,38 @@ public class WebsiteServer {
             exchange.close();
         });
 
+        // show the massage consent form when someone visits the massage consent page.
+        server.createContext("/massage-consent.html", exchange -> {
+
+            // read the existing massage consent form file.
+            Path file = Path.of("..", "massage-consent.html");
+            byte[] page = Files.readAllBytes(file);
+
+            // tell the browser the response is a HTML page.
+            exchange.getResponseHeaders().set(
+                    "Content-Type", "text/html; charset=UTF-8");
+
+            exchange.sendResponseHeaders(200, page.length);
+            exchange.getResponseBody().write(page);
+            exchange.close();
+        });
+
+        // show the dashboard when someone visits the dashboard page.
+        server.createContext("/dashboard.html", exchange -> {
+
+            // read the existing dashboard file.
+            Path file = Path.of("..", "dashboard.html");
+            byte[] page = Files.readAllBytes(file);
+
+            // tell the browser the response is a HTML page.
+            exchange.getResponseHeaders().set(
+                    "Content-Type", "text/html; charset=UTF-8");
+
+            exchange.sendResponseHeaders(200, page.length);
+            exchange.getResponseBody().write(page);
+            exchange.close();
+        });
+
         // handle customer registration.
         server.createContext("/register", exchange -> {
 
@@ -191,6 +223,89 @@ public class WebsiteServer {
             }
 
             // send the consent form response back to the website.
+            byte[] responseBytes = response.getBytes(StandardCharsets.UTF_8);
+            exchange.sendResponseHeaders(responseCode, responseBytes.length);
+            exchange.getResponseBody().write(responseBytes);
+            exchange.close();
+        });
+
+        // handle completed massage consent form submissions.
+        server.createContext("/massage-consent", exchange -> {
+
+            String response;
+            int responseCode = 200;
+
+            try {
+                // get the massage consent information from the form.
+                InputStream input = exchange.getRequestBody();
+                String formData = new String(input.readAllBytes(), StandardCharsets.UTF_8);
+
+                // separate the massage consent information.
+                Map<String, String> fields = new HashMap<>();
+
+                for (String field : formData.split("&")) {
+                    String[] parts = field.split("=", 2);
+
+                    if (parts.length == 2) {
+                        String name = URLDecoder.decode(parts[0], StandardCharsets.UTF_8);
+                        String value = URLDecoder.decode(parts[1], StandardCharsets.UTF_8);
+                        fields.put(name, value);
+                    }
+                }
+
+                // get the customer information from the massage consent form.
+                int customerId = Integer.parseInt(fields.get("customerId"));
+                String serviceDate = fields.get("serviceDate");
+                String massageConcerns = fields.getOrDefault("massageConcerns", "");
+                String areasToFocus = fields.getOrDefault("areasToFocus", "");
+                String areasToAvoid = fields.getOrDefault("areasToAvoid", "");
+                String injuriesConditions = fields.getOrDefault("injuriesConditions", "");
+                String allergies = fields.getOrDefault("allergies", "");
+                String medications = fields.getOrDefault("medications", "");
+                String additionalInformation = fields.getOrDefault("additionalInformation", "");
+                String acknowledgment = fields.get("acknowledgment");
+                String signature = fields.get("signature");
+
+                // check that the required consent information was provided.
+                if (serviceDate == null || serviceDate.isBlank()
+                        || !"Yes".equals(acknowledgment)
+                        || signature == null || signature.isBlank()) {
+                    throw new IllegalArgumentException("Please complete all required fields.");
+                }
+
+                // collect the customer's answers together.
+                String formResponses = "Massage Concerns: " + massageConcerns
+                        + "\nAreas to Focus On: " + areasToFocus
+                        + "\nAreas to Avoid: " + areasToAvoid
+                        + "\nInjuries or Medical Conditions: " + injuriesConditions
+                        + "\nAllergies: " + allergies
+                        + "\nMedications: " + medications
+                        + "\nAdditional Information: " + additionalInformation;
+
+                // save the completed massage consent form in the database.
+                ConsentForm consentForm = new ConsentForm();
+
+                boolean saved = consentForm.saveMassageConsent(
+                        customerId,
+                        serviceDate,
+                        formResponses,
+                        signature);
+
+                // show if the massage consent form was saved successfully.
+                if (saved) {
+                    response = "Massage consent form saved successfully!";
+                } else {
+                    response = "Massage consent form was not saved.";
+                    responseCode = 500;
+                }
+
+            } catch (Exception e) {
+                e.printStackTrace();
+                response = "Massage consent form error: " + e.getMessage();
+                responseCode = 500;
+            }
+
+            // send the massage consent form response back to the website.
             byte[] responseBytes = response.getBytes(StandardCharsets.UTF_8);
             exchange.sendResponseHeaders(responseCode, responseBytes.length);
             exchange.getResponseBody().write(responseBytes);
