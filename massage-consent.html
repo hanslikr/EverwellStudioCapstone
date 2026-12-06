@@ -1,3 +1,4 @@
+
 <!-- Sources/Guides utilized
 https://developer.mozilla.org/en-US/docs/Web/HTML/Element/form
 https://developer.mozilla.org/en-US/docs/Web/HTML/Element/input
@@ -13,13 +14,205 @@ send completed forms to the Java backend to be saved in MySQL.
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Everwell - Massage Therapy Consent</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background-color: #f7f4ed;
+            color: #3f463b;
+            line-height: 1.6;
+        }
+
+        header {
+            text-align: center;
+            padding: 35px 20px 25px;
+        }
+
+        header h1 {
+            margin: 0;
+            font-family: Georgia, serif;
+            font-size: 38px;
+            letter-spacing: 7px;
+            font-weight: normal;
+            color: #46513f;
+        }
+
+        header p {
+            margin: 5px 0 0;
+            color: #a88b58;
+            letter-spacing: 5px;
+            font-size: 12px;
+        }
+
+        nav {
+            text-align: center;
+            padding: 15px;
+            border-top: 1px solid #e3dccd;
+            border-bottom: 1px solid #e3dccd;
+        }
+
+        nav a {
+            color: #46513f;
+            text-decoration: none;
+            margin: 0 15px;
+            font-size: 12px;
+            letter-spacing: 1px;
+        }
+
+        nav a:hover {
+            color: #a88b58;
+        }
+
+        main {
+            max-width: 750px;
+            margin: 40px auto;
+            padding: 35px;
+            background-color: #eeeadf;
+            border: 1px solid #ddd3c1;
+        }
+
+        h2 {
+            font-family: Georgia, serif;
+            font-size: 30px;
+            font-weight: normal;
+            text-align: center;
+            color: #46513f;
+            margin-top: 0;
+        }
+
+        h3 {
+            font-family: Georgia, serif;
+            font-size: 21px;
+            font-weight: normal;
+            color: #46513f;
+            border-bottom: 1px solid #d4c9b6;
+            padding-bottom: 8px;
+            margin-top: 30px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 7px;
+            font-weight: bold;
+            font-size: 14px;
+        }
+
+        input[type="number"],
+        input[type="date"],
+        input[type="text"],
+        textarea {
+            width: 100%;
+            padding: 11px;
+            border: 1px solid #cfc6b5;
+            background-color: #fffdf8;
+            font-family: Arial, sans-serif;
+            font-size: 14px;
+            color: #3f463b;
+            margin-bottom: 20px;
+        }
+
+        textarea {
+            min-height: 85px;
+            resize: vertical;
+        }
+
+        input:focus,
+        textarea:focus {
+            outline: 2px solid #a88b58;
+            border-color: #a88b58;
+        }
+
+        .consent-text {
+            background-color: #f7f4ed;
+            border-left: 3px solid #a88b58;
+            padding: 18px;
+            margin: 15px 0 20px;
+            font-size: 14px;
+        }
+
+        .checkbox-label {
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+            font-weight: normal;
+            margin-bottom: 20px;
+        }
+
+        .checkbox-label input {
+            margin-top: 5px;
+        }
+
+        button {
+            display: block;
+            margin: 25px auto 0;
+            padding: 13px 25px;
+            background-color: #59664e;
+            color: white;
+            border: none;
+            cursor: pointer;
+            font-size: 12px;
+            letter-spacing: 1px;
+        }
+
+        button:hover {
+            background-color: #414c39;
+        }
+
+        #consentMessage {
+            text-align: center;
+            font-weight: bold;
+            margin-top: 20px;
+        }
+
+        footer {
+            text-align: center;
+            padding: 25px;
+            margin-top: 50px;
+            background-color: #46513f;
+            color: #f7f4ed;
+            font-size: 13px;
+        }
+
+        @media (max-width: 600px) {
+            header h1 {
+                font-size: 29px;
+                letter-spacing: 4px;
+            }
+
+            main {
+                margin: 20px;
+                padding: 22px;
+            }
+
+            h2 {
+                font-size: 25px;
+            }
+
+            nav a {
+                display: inline-block;
+                margin: 5px 8px;
+            }
+        }
+    </style>
 </head>
+
 <body>
 
     <header>
-        <h1>Everwell Wellness Studio</h1>
-        <p>Feel Better. Be Better.</p>
+        <h1>EVERWELL</h1>
+        <p>W E L L N E S S</p>
     </header>
+
+    <nav>
+        <a href="/">HOME</a>
+        <a href="/dashboard.html">MY ACCOUNT</a>
+        <a href="/consent.html">HEAD &amp; SCALP CONSENT</a>
+    </nav>
 
     <main>
         <h2>Massage Therapy Consent Form</h2>
@@ -31,73 +224,51 @@ send completed forms to the Java backend to be saved in MySQL.
             <label for="customerId">Customer ID:</label>
             <input type="number" id="customerId" name="customerId" required>
 
-            <br><br>
-
             <label for="serviceDate">Service Date:</label>
             <input type="date" id="serviceDate" name="serviceDate" required>
 
-            <br><br>
-
-            <h3>Health & Massage Information</h3>
+            <h3>Health &amp; Massage Information</h3>
 
             <label for="massageConcerns">What concerns would you like addressed?</label>
             <textarea id="massageConcerns" name="massageConcerns"></textarea>
 
-            <br><br>
-
             <label for="areasToFocus">Are there any areas you would like the therapist to focus on?</label>
             <textarea id="areasToFocus" name="areasToFocus"></textarea>
-
-            <br><br>
 
             <label for="areasToAvoid">Are there any areas you do not want massaged?</label>
             <textarea id="areasToAvoid" name="areasToAvoid"></textarea>
 
-            <br><br>
-
             <label for="injuriesConditions">Do you have any injuries, pain, or medical conditions the therapist should know about?</label>
             <textarea id="injuriesConditions" name="injuriesConditions"></textarea>
-
-            <br><br>
 
             <label for="allergies">Do you have any allergies or product sensitivities?</label>
             <textarea id="allergies" name="allergies"></textarea>
 
-            <br><br>
-
             <label for="medications">Are you currently taking any medications?</label>
             <textarea id="medications" name="medications"></textarea>
-
-            <br><br>
 
             <label for="additionalInformation">Additional information:</label>
             <textarea id="additionalInformation" name="additionalInformation"></textarea>
 
-            <br><br>
+            <h3>Consent &amp; Acknowledgment</h3>
 
-            <h3>Consent & Acknowledgment</h3>
-
-            <p>
+            <div class="consent-text">
                 I understand that massage therapy is provided for relaxation
                 and wellness purposes. I agree to communicate any discomfort,
                 sensitivities, or concerns to the therapist during treatment.
                 I understand that I may request changes or stop the treatment
                 at any time.
-            </p>
+            </div>
 
-            <label>
+            <label class="checkbox-label">
                 <input type="checkbox" name="acknowledgment"
                        value="Yes" required>
                 I have provided accurate information and acknowledge
                 the information above.
             </label>
 
-            <br><br>
-
             <label for="signature">Customer Typed Signature:</label>
             <input type="text" id="signature" name="signature" required>
-
-            <br><br>
 
             <button type="submit">Submit Consent Form</button>
 
@@ -106,6 +277,11 @@ send completed forms to the Java backend to be saved in MySQL.
         <p id="consentMessage"></p>
 
     </main>
+
+    <footer>
+        <p>EVERWELL WELLNESS</p>
+        <p>Feel Better. Be Better.</p>
+    </footer>
 
 <script>
     // get the massage consent form and message area.
