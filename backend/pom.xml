@@ -1,6 +1,8 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!-- Everwell Studio Backend
-    source:     https://maven.apache.org/guides/getting-started/maven-in-five-minutes.html -->
+     Maven setup: https://maven.apache.org/guides/getting-started/maven-in-five-minutes.html
+     BCrypt source: https://github.com/jeremyh/jBCrypt -->
+
 <project xmlns="http://maven.apache.org/POM/4.0.0"
          xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
          xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
@@ -12,19 +14,25 @@
     <artifactId>everwell-backend</artifactId>
     <version>1.0-SNAPSHOT</version>
 
-    <!-- Java version-->
+    <!-- Java version -->
     <properties>
         <maven.compiler.source>17</maven.compiler.source>
         <maven.compiler.target>17</maven.compiler.target>
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
     </properties>
 
-   <!-- MySQL driver used to connect Java to our database -->
+    <!-- MySQL and password security libraries -->
     <dependencies>
         <dependency>
             <groupId>com.mysql</groupId>
             <artifactId>mysql-connector-j</artifactId>
             <version>9.5.0</version>
+        </dependency>
+
+        <dependency>
+            <groupId>org.mindrot</groupId>
+            <artifactId>jbcrypt</artifactId>
+            <version>0.4</version>
         </dependency>
     </dependencies>
 

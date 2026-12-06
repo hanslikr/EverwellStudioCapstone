@@ -8,6 +8,8 @@ import java.sql.PreparedStatement;
 import java.sql.SQLException;
 import java.time.LocalDate;
 
+import org.mindrot.jbcrypt.BCrypt;
+
 public class CustomerRegistration {
 
     // customer info from registration form here:
@@ -17,6 +19,9 @@ public class CustomerRegistration {
             String email,
             LocalDate dateOfBirth,
             String password) throws SQLException, ClassNotFoundException {
+
+        // hash the password before saving it.
+        String passwordHash = BCrypt.hashpw(password, BCrypt.gensalt(12));
 
         // insert a new customer into the database:
         String sql = "INSERT INTO customers "
@@ -31,7 +36,7 @@ public class CustomerRegistration {
             statement.setString(2, lastName);
             statement.setString(3, email);
             statement.setDate(4, java.sql.Date.valueOf(dateOfBirth));
-            statement.setString(5, password);
+            statement.setString(5, passwordHash);
 
             // execute SQL statement and check if customer got added as expected
             return statement.executeUpdate() == 1;

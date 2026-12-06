@@ -1,121 +1,405 @@
-<!--sources/guides utilized
-https://developer.mozilla.org/en-US/docs/Learn_web_development/Extensions/Forms/Sending_forms_through_JavaScript?
-https://developer.mozilla.org/en-US/docs/Web/API/HTMLFormElement/submit_event? (success message!)
-Want to use javascript to handle the submission of the registration form which collects the customer datas and sends to Java BE w/o refreshing page. Backend will process the info and transfer it to MySQL database. a success response should populate if it went through correctly-->
+<!-- Sources/guides I used:
+https://developer.mozilla.org/en-US/docs/Learn_web_development/Extensions/Forms/Sending_forms_through_JavaScript
+https://developer.mozilla.org/en-US/docs/Web/API/HTMLFormElement/submit_event
+https://developer.mozilla.org/en-US/docs/Web/API/Fetch_API/Using_Fetch
 
+I used JavaScript to submit the registration and login forms without refreshing the page. The forms send the customer information to the Java backend. The backend checks the information and communicates with the MySQL database. The page displays a message when the request is successful or if there is an error.-->
 
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Everwell Wellness Studio</title>
+    <title>Everwell Wellness</title>
+
+    <style>
+        /* Set the colors and font for the website. */
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background-color: #f7f4ed;
+            color: #3f463b;
+            line-height: 1.6;
+        }
+
+        /* Style the heading and logo area. */
+        header {
+            text-align: center;
+            padding: 30px 20px 25px;
+            background-color: #f7f4ed;
+        }
+
+        header h1 {
+            margin: 0;
+            font-family: Georgia, serif;
+            font-size: 38px;
+            letter-spacing: 7px;
+            font-weight: normal;
+            color: #46513f;
+        }
+
+        header p {
+            margin: 5px 0 0;
+            color: #a88b58;
+            letter-spacing: 5px;
+            font-size: 12px;
+        }
+
+        /* Set up the navigation links. */
+        nav {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 30px;
+            padding: 15px;
+            border-top: 1px solid #e3dccd;
+            border-bottom: 1px solid #e3dccd;
+        }
+
+        nav a {
+            color: #46513f;
+            text-decoration: none;
+            font-size: 12px;
+            letter-spacing: 2px;
+        }
+
+        nav a:hover {
+            color: #a88b58;
+        }
+
+        /* Main welcome section with the eucalyptus background. */
+        .hero {
+            min-height: 460px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 50px 20px;
+            background:
+                linear-gradient(rgba(247,244,237,0.48), rgba(247,244,237,0.60)),
+                url("images/eucalyptus.jpg") center/cover no-repeat,
+                linear-gradient(135deg, #dce0d3, #eee8dc);
+        }
+
+        .hero-content {
+            max-width: 650px;
+        }
+
+        .hero h2 {
+            font-family: Georgia, serif;
+            font-size: 48px;
+            font-weight: normal;
+            color: #394536;
+            margin: 0 0 15px;
+        }
+
+        .hero p {
+            font-size: 17px;
+            color: #50594b;
+        }
+
+        /* Keep the sections looking consistent. */
+        section {
+            padding: 55px 20px;
+            text-align: center;
+        }
+
+        section h2 {
+            font-family: Georgia, serif;
+            font-size: 30px;
+            font-weight: normal;
+            color: #46513f;
+        }
+
+        .section-intro {
+            max-width: 650px;
+            margin: 0 auto 30px;
+        }
+
+        /* Display the service cards next to each other. */
+        .service-container {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 25px;
+            max-width: 900px;
+            margin: 30px auto 0;
+        }
+
+        .service-card {
+            background-color: #eeeadf;
+            padding: 30px;
+            width: 320px;
+            border: 1px solid #ddd3c1;
+        }
+
+        .service-card h3 {
+            font-family: Georgia, serif;
+            font-size: 22px;
+            font-weight: normal;
+            color: #46513f;
+        }
+
+        /* Style the website buttons and links. */
+        .button {
+            display: inline-block;
+            padding: 12px 25px;
+            margin: 8px;
+            background-color: #59664e;
+            color: #ffffff;
+            text-decoration: none;
+            border: none;
+            cursor: pointer;
+            font-size: 13px;
+            letter-spacing: 1px;
+        }
+
+        .button:hover {
+            background-color: #414c39;
+        }
+
+        /* Style the registration and login areas. */
+        .registration-area,
+        .login-area {
+            background-color: #eeeadf;
+        }
+
+        form {
+            max-width: 450px;
+            margin: 25px auto;
+            text-align: left;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 5px;
+        }
+
+        input {
+            width: 100%;
+            padding: 11px;
+            margin-bottom: 15px;
+            border: 1px solid #cfc6b5;
+            background-color: #ffffff;
+            font-size: 14px;
+        }
+
+        form button {
+            width: 100%;
+        }
+
+        #registrationMessage,
+        #loginMessage {
+            font-weight: bold;
+            margin-top: 15px;
+        }
+
+        /* Style the footer at the bottom of the page. */
+        footer {
+            text-align: center;
+            padding: 25px;
+            background-color: #46513f;
+            color: #f7f4ed;
+            font-size: 13px;
+        }
+
+        /* Adjust the page for smaller screens. */
+        @media (max-width: 600px) {
+            header h1 {
+                font-size: 29px;
+                letter-spacing: 4px;
+            }
+
+            nav {
+                gap: 15px;
+            }
+
+            .hero h2 {
+                font-size: 36px;
+            }
+
+            section {
+                padding: 40px 15px;
+            }
+        }
+    </style>
 </head>
+
 <body>
 
-    <!-- front page heading and slogan -->
+    <!-- Homepage heading and slogan. -->
+    <!-- TODO Everwell Logo for header -->
     <header>
-        <h1>Everwell Wellness Studio</h1>
-        <p>Feel Better. Be Better.</p>
+        <h1>EVERWELL</h1>
+        <p>W E L L N E S S</p>
     </header>
 
+    <!-- Links to the main parts of the website. -->
+    <nav>
+        <a href="/">HOME</a>
+        <a href="#services">SERVICES</a>
+        <a href="#consent">CONSENT FORMS</a>
+        <a href="#login">CUSTOMER LOGIN</a>
+        <a href="#registration">CREATE ACCOUNT</a>
+        <a href="/dashboard.html">DASHBOARD</a>
+    </nav>
+
     <main>
-        <!-- welcome page, services and memerphis -->
-        <h2>Welcome to Everwell</h2>
-        <p>Your destination for relaxation and wellness.</p>
 
-        <!-- types of services {massages-> time, specials} {head/scalp treatements-> etc etc} -->
-        <h2>Our Services</h2>
-        <p>Explore our massage offerings as well as our head and scalp treatments.</p>
+        <!-- Welcome section and introduction to Everwell. -->
+        <section class="hero">
+            <div class="hero-content">
+                <h2>Your Space to Unwind.</h2>
+                <p>Feel Better. Be Better.</p>
+                <p>A place to slow down, relax, and make time for your well-being.</p>
+                <a href="#services" class="button">EXPLORE OUR SERVICES</a>
+            </div>
+        </section>
 
-        <h2>Consent Forms</h2>
-        <p>Complete the consent form for your scheduled service below:</p>
+        <!-- The two main service categories offered at Everwell. -->
+        <section id="services">
+            <h2>Our Services</h2>
+            <p class="section-intro">
+                Explore our massage offerings as well as our head and scalp treatments.
+                Our goal is to provide a relaxing experience and a little time to focus on yourself.
+            </p>
 
-        <a href="/consent.html">
-            <button type="button"> Head & Scalp Service Consent Form</button>
-        </a>
-<br></br>
-        <a href="/massage-consent.html">
-            <button type="button"> Massage Therapy Consent Form</button>
-        </a>
+            <!-- One card for each service category. -->
+            <div class="service-container">
+                <div class="service-card">
+                    <h3>Massage Therapy</h3>
+                    <p>Relax and unwind with massage services designed to help you feel your best.</p>
+                </div>
 
-        <br></br>
+                <div class="service-card">
+                    <h3>Head &amp; Scalp Treatments</h3>
+                    <p>Enjoy a relaxing head and scalp treatment in a comfortable setting.</p>
+                </div>
+            </div>
+        </section>
 
-        <!-- customers to view their membership details and rewards here. -->
-        <h2>Memberships</h2>
-        <p>Access your membership information and rewards.</p>
+        <!-- Customers can open the consent form for their service. -->
+        <section id="consent">
+            <h2>Consent Forms</h2>
+            <p class="section-intro">
+                Complete the consent form for your scheduled service below:
+            </p>
 
-        <!-- link to the customer and employee dashboard. -->
-        <a href="/dashboard.html">
-            <button type="button">Everwell Dashboard</button>
-        </a>
+            <a href="/consent.html" class="button">
+                Head &amp; Scalp Service Consent Form
+            </a>
 
-        <!-- registration section for new accounts. -->
+            <a href="/massage-consent.html" class="button">
+                Massage Therapy Consent Form
+            </a>
+        </section>
+
+        <!-- Customer accounts can be used to view information and rewards. -->
         <section>
-            <h2>Create an Account</h2>
-            <p>Register for an Everwell Wellness Studio account.</p>
+            <h2>Customer Accounts &amp; Rewards</h2>
+            <p class="section-intro">
+                Create an account to keep your customer information in one place,
+                view your visit history, and keep track of your rewards.
+            </p>
 
-            <!-- form to collect info for customer account. -->
+            <!-- Link to the dashboard. -->
+            <a href="/dashboard.html" class="button">
+                Everwell Dashboard
+            </a>
+        </section>
+
+        <!-- Login section for returning customers. -->
+        <section id="login" class="login-area">
+            <h2>Customer Login</h2>
+            <p>Log in to access your Everwell account.</p>
+
+            <!-- Collect the customer's login information. -->
+            <form id="loginForm">
+
+                <label for="loginEmail">Email Address:</label>
+                <input type="email" id="loginEmail" name="email" required>
+
+                <label for="loginPassword">Password:</label>
+                <input type="password" id="loginPassword" name="password" required>
+
+                <button type="submit" class="button">Log In</button>
+
+            </form>
+
+            <!-- Show whether the login worked or if there was an error. -->
+            <p id="loginMessage"></p>
+        </section>
+
+        <!-- Section for creating a new customer account. -->
+        <section id="registration" class="registration-area">
+            <h2>Create an Account</h2>
+            <p>Register for an Everwell Wellness account.</p>
+
+            <!-- Collect the information needed to create an account. -->
             <form id="registrationForm">
 
-                <!-- customer information needed for the accounts- name- email- address- dob. -->
+                <!-- Customer information for the new account. -->
                 <!-- TODO ADD PHONE NUMBER -->
                 <!-- TODO ADD ADDRESS -->
-                  
+
                 <label for="firstName">First Name:</label>
                 <input type="text" id="firstName" name="firstName" required>
-
-                <br><br>
 
                 <label for="lastName">Last Name:</label>
                 <input type="text" id="lastName" name="lastName" required>
 
-                <br><br>
-
                 <label for="email">Email Address:</label>
                 <input type="email" id="email" name="email" required>
 
-                <br><br>
-                
                 <label for="dob">Date of Birth:</label>
                 <input type="date" id="dob" name="dob" required>
 
-                <br><br>
-
-                <!-- password and requirements- atleast 8 characters -->
-                 <!--TODO HASH PASSWORDS FOR SECURITY??????-->
+                <!-- Password must be at least 8 characters. -->
                 <label for="password">Password:</label>
                 <input type="password" id="password" name="password"
                        minlength="8" required>
 
-                <br><br>
-
-                <!-- submit info for registration. -->
-                <button type="submit">Create Account</button>
+                <!-- Submit the registration information. -->
+                <button type="submit" class="button">Create Account</button>
 
             </form>
 
-            <!-- show a registration confirmation or error message. -->
+            <!-- Show whether the registration worked or if there was an error. -->
             <p id="registrationMessage"></p>
+        </section>
+
+        <!-- Retail section for The Everwell Apothecary. -->
+        <section>
+            <h2>The Everwell Apothecary</h2>
+            <p class="section-intro">
+                Explore wellness products selected to complement your time at Everwell.
+            </p>
         </section>
 
     </main>
 
-
+    <footer>
+        <p>EVERWELL WELLNESS</p>
+        <p>Feel Better. Be Better.</p>
+    </footer>
 
 <script>
-    // get the registration form and message area.
-    const form = document.getElementById("registrationForm");
-    const message = document.getElementById("registrationMessage");
+    // Get the registration form and the message area.
+    const registrationForm = document.getElementById("registrationForm");
+    const registrationMessage = document.getElementById("registrationMessage");
 
-    // check when the customer submits the form.
-    form.addEventListener("submit", async function(event) {
+    // Run this when the customer submits the registration form.
+    registrationForm.addEventListener("submit", async function(event) {
         event.preventDefault();
 
-        // get customer information from the form.
-        const formData = new FormData(form);
+        // Get the information entered in the form.
+        const formData = new FormData(registrationForm);
 
-        // send the customer information to the Java server.
+        // Send the information to the Java server.
         try {
             const response = await fetch("/register", {
                 method: "POST",
@@ -124,15 +408,47 @@ Want to use javascript to handle the submission of the registration form which c
 
             const result = await response.text();
 
-            // displa registration message.
-            message.textContent = result;
+            // Display the registration result.
+            registrationMessage.textContent = result;
 
             if (response.ok) {
-                form.reset();
+                registrationForm.reset();
             }
 
         } catch (error) {
-            message.textContent = "Registration Error, Please try again";
+            registrationMessage.textContent = "Registration Error, Please try again";
+        }
+    });
+
+    // Get the login form and the message area.
+    const loginForm = document.getElementById("loginForm");
+    const loginMessage = document.getElementById("loginMessage");
+
+    // Run this when the customer submits the login form.
+    loginForm.addEventListener("submit", async function(event) {
+        event.preventDefault();
+
+        // Get the email and password entered by the customer.
+        const formData = new FormData(loginForm);
+
+        // Send the login information to the Java server.
+        try {
+            const response = await fetch("/login", {
+                method: "POST",
+                body: new URLSearchParams(formData)
+            });
+
+            const result = await response.text();
+
+            // Display the login result.
+            loginMessage.textContent = result;
+
+            if (response.ok) {
+                loginForm.reset();
+            }
+
+        } catch (error) {
+            loginMessage.textContent = "Login Error, Please try again";
         }
     });
 </script>

@@ -1,10 +1,17 @@
 
-<!--Sources/guides utilized:
-https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Structuring_content/Basic_HTML_syntax
-https://developer.mozilla.org/en-US/docs/Glossary/Semantics
-https://developer.mozilla.org/en-US/docs/Web/HTML/Element/a
-https://www.w3schools.com/html/html_headings.asp
-https://www.w3schools.com/html/html5_semantic_elements.asp
+<!--
+    Everwell Wellness Studio Customer & Employee Dashboard
+
+    This page provides customers with access to their account
+    information, memberships, rewards, and consent forms.
+
+    The dashboard is protected by session-based login through
+    the Java backend.
+
+    TODO: Connect customer account information to MySQL.
+    TODO: Add membership information when that feature is developed.
+    TODO: Add customer rewards information when that feature is developed.
+    TODO: Add employee administration after employee roles are implemented.
 -->
 
 <!DOCTYPE html>
@@ -16,52 +23,262 @@ https://www.w3schools.com/html/html5_semantic_elements.asp
 
     <!-- Set the browser tab title. -->
     <title>Everwell Dashboard</title>
+
+    <style>
+        /* Set the colors and font to match the Everwell homepage. */
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background-color: #f7f4ed;
+            color: #3f463b;
+            line-height: 1.6;
+        }
+
+        /* Style the heading and logo area. */
+        header {
+            text-align: center;
+            padding: 35px 20px 25px;
+            background-color: #f7f4ed;
+        }
+
+        header h1 {
+            margin: 0;
+            font-family: Georgia, serif;
+            font-size: 38px;
+            letter-spacing: 7px;
+            font-weight: normal;
+            color: #46513f;
+        }
+
+        header p {
+            margin: 5px 0 0;
+            color: #a88b58;
+            letter-spacing: 5px;
+            font-size: 12px;
+        }
+
+        /* Set up the navigation links. */
+        nav {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 25px;
+            padding: 15px;
+            border-top: 1px solid #e3dccd;
+            border-bottom: 1px solid #e3dccd;
+        }
+
+        nav a {
+            color: #46513f;
+            text-decoration: none;
+            font-size: 12px;
+            letter-spacing: 1px;
+        }
+
+        nav a:hover {
+            color: #a88b58;
+        }
+
+        /* Set the width and spacing for the main dashboard content. */
+        main {
+            max-width: 1000px;
+            margin: 40px auto;
+            padding: 0 20px;
+        }
+
+        /* Style the welcome section. */
+        .welcome {
+            text-align: center;
+            padding: 35px 20px;
+            background-color: #eeeadf;
+            border: 1px solid #ddd3c1;
+            margin-bottom: 30px;
+        }
+
+        .welcome h2 {
+            font-family: Georgia, serif;
+            font-size: 32px;
+            font-weight: normal;
+            color: #46513f;
+            margin-top: 0;
+        }
+
+        /* Display the dashboard sections next to each other. */
+        .dashboard-container {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 20px;
+        }
+
+        /* Style each dashboard section as a card. */
+        .dashboard-card {
+            background-color: #eeeadf;
+            border: 1px solid #ddd3c1;
+            padding: 25px;
+            width: 300px;
+            text-align: center;
+        }
+
+        .dashboard-card h3 {
+            font-family: Georgia, serif;
+            font-size: 22px;
+            font-weight: normal;
+            color: #46513f;
+        }
+
+        .dashboard-card p {
+            font-size: 14px;
+        }
+
+        /* Style the website buttons and links. */
+        .button {
+            display: inline-block;
+            padding: 11px 22px;
+            margin: 8px;
+            background-color: #59664e;
+            color: white;
+            text-decoration: none;
+            border: none;
+            cursor: pointer;
+            font-size: 12px;
+            letter-spacing: 1px;
+        }
+
+        .button:hover {
+            background-color: #414c39;
+        }
+
+        /* Identify dashboard features that are not implemented yet. */
+        .future-feature {
+            color: #81765f;
+            font-style: italic;
+        }
+
+        /* Style the footer at the bottom of the page. */
+        footer {
+            text-align: center;
+            padding: 25px;
+            margin-top: 50px;
+            background-color: #46513f;
+            color: #f7f4ed;
+            font-size: 13px;
+        }
+
+        /* Adjust the page for smaller screens. */
+        @media (max-width: 600px) {
+            header h1 {
+                font-size: 29px;
+                letter-spacing: 4px;
+            }
+
+            .welcome h2 {
+                font-size: 26px;
+            }
+
+            .dashboard-card {
+                width: 100%;
+            }
+        }
+    </style>
 </head>
+
 <body>
 
-    <!-- Display the dashboard heading. -->
+    <!-- Display the dashboard heading and business name. -->
     <header>
-        <h1>Everwell Wellness Studio</h1>
-        <h2>Customer & Employee Dashboard</h2>
+        <h1>EVERWELL</h1>
+        <p>W E L L N E S S</p>
     </header>
+
+    <!-- Navigation links for the customer dashboard. -->
+    <nav>
+        <a href="/">HOME</a>
+        <a href="/consent.html">HEAD &amp; SCALP CONSENT</a>
+        <a href="/massage-consent.html">MASSAGE CONSENT</a>
+        <a href="/logout">LOG OUT</a>
+    </nav>
 
     <main>
 
-        <!-- customer account info -->
-        <section>
-            <h2>My Account</h2>
-            <p>View your personal account information.</p>
+        <!-- Welcome the customer to their account. -->
+        <section class="welcome">
+            <h2>Welcome to Your Everwell Account</h2>
+            <p>
+                Your personal space to access your account and
+                manage your wellness information.
+            </p>
         </section>
 
-        <!-- show membership info -->
-        <section>
-            <h2>Memberships</h2>
-            <p>View your membership details.</p>
-        </section>
+        <div class="dashboard-container">
 
-        <!-- show customer rewards info -->
-        <section>
-            <h2>Rewards</h2>
-            <p>View your available rewards.</p>
-        </section>
+            <!-- Customer account information. -->
+            <section class="dashboard-card">
+                <h3>My Account</h3>
+                <p>
+                    Your Information
+                </p>
+                <!-- TODO: Display the customer's information from MySQL. -->
+            </section>
 
-        <!-- the customers view their submitted consent forms. -->
-        <section>
-            <h2>Consent Forms</h2>
-            <p>View your submitted consent forms.</p>
-        </section>
+            <!-- Display membership information. -->
+            <section class="dashboard-card">
+                <h3>Memberships</h3>
+                <p class="future-feature">
+                    Membership information coming soon.
+                </p>
+                <!-- TODO: Add membership details when this feature is developed. -->
+            </section>
 
-        <!-- employee/admin section-->
-        <section>
-            <h2>Employee Administration</h2>
-            <p>Employee access to customer accounts and studio administration.</p>
-        </section>
+            <!-- Display customer rewards information. -->
+            <section class="dashboard-card">
+                <h3>Rewards</h3>
+                <p class="future-feature">
+                    Customer rewards information coming soon.
+                </p>
+                <!-- TODO: Add customer rewards when this feature is developed. -->
+            </section>
 
-        <!-- back to homepage. -->
+            <!-- Customers can access their service consent forms. -->
+            <section class="dashboard-card">
+                <h3>Consent Forms</h3>
+                <p>
+                    Complete the consent form for your
+                    upcoming massage or head and scalp treatment.
+                </p>
+
+                <!-- Link to the head and scalp consent form. -->
+                <a href="/consent.html" class="button">
+                    HEAD &amp; SCALP FORM
+                </a>
+
+                <!-- Link to the massage therapy consent form. -->
+                <a href="/massage-consent.html" class="button">
+                    MASSAGE FORM
+                </a>
+            </section>
+
+            <!-- Employee/admin section. -->
+            <!-- TODO: Implement employee login and administration permissions. -->
+            <!-- Employee access is not currently available. -->
+
+        </div>
+
+        <!-- Back to homepage. -->
         <br>
-        <a href="/">Return to Homepage</a>
+        <a href="/" class="button">Return to Homepage</a>
 
     </main>
+
+    <!-- Display the website footer. -->
+    <footer>
+        <p>EVERWELL WELLNESS</p>
+        <p>Feel Better. Be Better.</p>
+    </footer>
 
 </body>
 </html>
