@@ -29,7 +29,47 @@ import java.sql.PreparedStatement;
 // handle DB errors.
 import java.sql.SQLException;
 
+// retrieve consent form information.
+import java.sql.ResultSet;
+
+// store consent form records.
+import java.util.ArrayList;
+import java.util.List;
+
 public class ConsentForm {
+
+    // hold information about a saved consent form.
+    public static class ConsentRecord {
+
+        private int consentId;
+        private String serviceType;
+        private String formResponses;
+        private String consentDate;
+
+        public ConsentRecord(int consentId, String serviceType,
+                String formResponses, String consentDate) {
+            this.consentId = consentId;
+            this.serviceType = serviceType;
+            this.formResponses = formResponses;
+            this.consentDate = consentDate;
+        }
+
+        public int getConsentId() {
+            return consentId;
+        }
+
+        public String getServiceType() {
+            return serviceType;
+        }
+
+        public String getFormResponses() {
+            return formResponses;
+        }
+
+        public String getConsentDate() {
+            return consentDate;
+        }
+    }
 
     // save the completed consent form in the database.
     public boolean saveConsent(int customerId, String serviceDate,
@@ -41,7 +81,7 @@ public class ConsentForm {
                 + "(customer_id, service_type, form_responses, client_signature) "
                 + "VALUES (?, ?, ?, ?)";
 
-        // connect to the database and prepare the SQL statement.
+        // connect to the database and prep the SQL statement.
         try (Connection connection = DatabaseConnection.getConnection();
                 PreparedStatement statement = connection.prepareStatement(sql)) {
 
@@ -93,5 +133,64 @@ public class ConsentForm {
             // execute the SQL statement and check if the form was saved.
             return statement.executeUpdate() > 0;
         }
+    }
+
+    // get the customer's saved consent forms.
+    public List<ConsentRecord> getConsentFormsByCustomer(int customerId)
+            throws SQLException, ClassNotFoundException {
+
+        List<ConsentRecord> records = new ArrayList<>();
+
+        String sql = "SELECT consent_id, service_type, form_responses, consent_date "
+                + "FROM consent_forms WHERE customer_id = ? "
+                + "ORDER BY consent_date DESC";
+
+        try (Connection connection = DatabaseConnection.getConnection();
+                PreparedStatement statement = connection.prepareStatement(sql)) {
+
+            statement.setInt(1, customerId);
+
+            try (ResultSet result = statement.executeQuery()) {
+
+                while (result.next()) {
+                    records.add(new ConsentRecord(
+                            result.getInt("consent_id"),
+                            result.getString("service_type"),
+                            result.getString("form_responses"),
+                            result.getString("consent_date")));
+                }
+            }
+        }
+
+        return records;
+    }
+
+    // count the customer's saved consent forms.
+    public int getConsentCount(int customerId)
+            throws SQLException, ClassNotFoundException {
+
+        String sql = "SELECT COUNT(*) AS total "
+                + "FROM consent_forms WHERE customer_id = ?";
+
+        try (Connection connection = DatabaseConnection.getConnection();
+                PreparedStatement statement = connection.prepareStatement(sql)) {
+
+            statement.setInt(1, customerId);
+
+            try (ResultSet result = statement.executeQuery()) {
+                if (result.next()) {
+                    return result.getInt("total");
+                }
+            }
+        }
+
+        return 0;
+    }
+
+    // check if the customer has earned a reward.
+    public boolean isRewardEligible(int customerId)
+            throws SQLException, ClassNotFoundException {
+
+        return getConsentCount(customerId) >= 10;
     }
 }

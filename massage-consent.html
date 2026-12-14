@@ -33,6 +33,14 @@ send completed forms to the Java backend to be saved in MySQL.
             padding: 35px 20px 25px;
         }
 
+        /* keep the Everwell logo the same size throughout the website. */
+        header img {
+            display: block;
+            width: min(360px, 88vw);
+            height: auto;
+            margin: 0 auto;
+        }
+
         header h1 {
             margin: 0;
             font-family: Georgia, serif;
@@ -204,8 +212,7 @@ send completed forms to the Java backend to be saved in MySQL.
 <body>
 
     <header>
-        <h1>EVERWELL</h1>
-        <p>W E L L N E S S</p>
+        <img src="/images/logo.png" alt="Everwell Wellness">
     </header>
 
     <nav>

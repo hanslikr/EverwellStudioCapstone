@@ -1,31 +1,25 @@
 
-<!--
-    Everwell Wellness Studio Customer & Employee Dashboard
-
-    This page provides customers with access to their account
-    information, memberships, rewards, and consent forms.
-
-    The dashboard is protected by session-based login through
-    the Java backend.
-
-    TODO: Connect customer account information to MySQL.
-    TODO: Add membership information when that feature is developed.
-    TODO: Add customer rewards information when that feature is developed.
-    TODO: Add employee administration after employee roles are implemented.
+<!-- sources/guides used:
+https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Structuring_content/Basic_HTML_syntax
+https://developer.mozilla.org/en-US/docs/Glossary/Semantics
+https://developer.mozilla.org/en-US/docs/Web/HTML/Element/a
+https://www.w3schools.com/html/html_headings.asp
+https://www.w3schools.com/html/html5_semantic_elements.asp
+https://www.supersummary.com/when-broken-glass-floats/symbols-and-motifs/ (lotus)
 -->
 
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <!-- Set the character encoding and page display settings. -->
+    <!-- set up the page and browser settings -->
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <!-- Set the browser tab title. -->
+    <!-- page title -->
     <title>Everwell Dashboard</title>
 
     <style>
-        /* Set the colors and font to match the Everwell homepage. */
+        /* DONE all the colors and txt boxes match */
         * {
             box-sizing: border-box;
         }
@@ -38,11 +32,19 @@
             line-height: 1.6;
         }
 
-        /* Style the heading and logo area. */
+        /* style the heading and logo area */
         header {
             text-align: center;
             padding: 35px 20px 25px;
             background-color: #f7f4ed;
+        }
+
+        /* keep the Everwell logo the same size throughout the website. */
+        header img {
+            display: block;
+            width: min(360px, 88vw);
+            height: auto;
+            margin: 0 auto;
         }
 
         header h1 {
@@ -61,7 +63,7 @@
             font-size: 12px;
         }
 
-        /* Set up the navigation links. */
+        /* DONE set up the navigation links */
         nav {
             display: flex;
             justify-content: center;
@@ -79,18 +81,19 @@
             letter-spacing: 1px;
         }
 
+        /* change the link color when the mouse is over it */
         nav a:hover {
             color: #a88b58;
         }
 
-        /* Set the width and spacing for the main dashboard content. */
+        /* set the width and spacing for the main dashboard content */
         main {
             max-width: 1000px;
             margin: 40px auto;
             padding: 0 20px;
         }
 
-        /* Style the welcome section. */
+        /* style for the welcome section */
         .welcome {
             text-align: center;
             padding: 35px 20px;
@@ -107,7 +110,7 @@
             margin-top: 0;
         }
 
-        /* Display the dashboard sections next to each other. */
+        /* display the dashboard sections next to each other */
         .dashboard-container {
             display: flex;
             flex-wrap: wrap;
@@ -115,12 +118,13 @@
             gap: 20px;
         }
 
-        /* Style each dashboard section as a card. */
+        /* style each dashboard section */
         .dashboard-card {
             background-color: #eeeadf;
             border: 1px solid #ddd3c1;
             padding: 25px;
-            width: 300px;
+            width: 270px;
+            min-height: 300px;
             text-align: center;
         }
 
@@ -135,7 +139,70 @@
             font-size: 14px;
         }
 
-        /* Style the website buttons and links. */
+        /* decorative lotus card */
+        .lotus-card {
+            padding: 15px;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* keep the lotus image inside its card */
+        .lotus-card img {
+            display: block;
+            width: 100%;
+            height: 260px;
+            max-width: 100%;
+            object-fit: contain;
+        }
+
+        /* show customer account details */
+        .account-details {
+            text-align: left;
+            margin-top: 20px;
+        }
+
+        .account-details p {
+            margin: 10px 0;
+            overflow-wrap: anywhere;
+        }
+
+        .account-details strong {
+            color: #46513f;
+        }
+
+        /* simple rewards progress bar */
+        .reward-count {
+            margin: 28px 0 12px;
+            font-family: Georgia, serif;
+            font-size: 30px !important;
+            color: #46513f;
+        }
+
+        .progress-track {
+            width: 150px;
+            height: 5px;
+            margin: 0 auto;
+            overflow: hidden;
+            background-color: #d9d3c5;
+            border-radius: 5px;
+        }
+
+        .progress-fill {
+            width: 0%;
+            height: 100%;
+            background-color: #59664e;
+            border-radius: 5px;
+            transition: width 0.3s ease;
+        }
+
+        .dashboard-message {
+            color: #7a776d;
+            font-size: 13px !important;
+        }
+
+        /* style the buttons and links */
         .button {
             display: inline-block;
             padding: 11px 22px;
@@ -149,17 +216,12 @@
             letter-spacing: 1px;
         }
 
+        /* change the button color when the mouse is over it */
         .button:hover {
             background-color: #414c39;
         }
 
-        /* Identify dashboard features that are not implemented yet. */
-        .future-feature {
-            color: #81765f;
-            font-style: italic;
-        }
-
-        /* Style the footer at the bottom of the page. */
+        /* style the footer at the bottom of the page */
         footer {
             text-align: center;
             padding: 25px;
@@ -169,7 +231,7 @@
             font-size: 13px;
         }
 
-        /* Adjust the page for smaller screens. */
+        /* make the dashboard easier to view on smaller screens */
         @media (max-width: 600px) {
             header h1 {
                 font-size: 29px;
@@ -183,19 +245,27 @@
             .dashboard-card {
                 width: 100%;
             }
+
+            /* size and center the website logo */
+            .site-logo {
+                display: block;
+                width: 240px;
+                max-width: 90%;
+                height: auto;
+                margin: 0 auto;
+            }
         }
     </style>
 </head>
 
 <body>
 
-    <!-- Display the dashboard heading and business name. -->
+    <!-- logo created  -->
     <header>
-        <h1>EVERWELL</h1>
-        <p>W E L L N E S S</p>
+        <img src="/images/logo.png" alt="Everwell Wellness">
     </header>
 
-    <!-- Navigation links for the customer dashboard. -->
+    <!-- navigation links for the dashboard -->
     <nav>
         <a href="/">HOME</a>
         <a href="/consent.html">HEAD &amp; SCALP CONSENT</a>
@@ -205,80 +275,151 @@
 
     <main>
 
-        <!-- Welcome the customer to their account. -->
+        <!-- welcome message for the customer -->
         <section class="welcome">
-            <h2>Welcome to Your Everwell Account</h2>
+            <h2>Your Everwell Account</h2>
             <p>
-                Your personal space to access your account and
-                manage your wellness information.
+                A space to access your account and
+                manage your wellness journey.
             </p>
         </section>
 
         <div class="dashboard-container">
 
-            <!-- Customer account information. -->
+            <!-- customer account info -->
             <section class="dashboard-card">
                 <h3>My Account</h3>
-                <p>
-                    Your Information
-                </p>
-                <!-- TODO: Display the customer's information from MySQL. -->
+                <div class="account-details" id="accountDetails">
+                    <p class="dashboard-message">Loading account information...</p>
+                </div>
             </section>
 
-            <!-- Display membership information. -->
-            <section class="dashboard-card">
-                <h3>Memberships</h3>
-                <p class="future-feature">
-                    Membership information coming soon.
-                </p>
-                <!-- TODO: Add membership details when this feature is developed. -->
+            <!-- decorative lotus card -->
+            <section class="dashboard-card lotus-card">
+                <img src="images/lotus.jpg" alt="lotus flower drawing">
             </section>
 
-            <!-- Display customer rewards information. -->
+            <!-- show customer rewards info -->
             <section class="dashboard-card">
                 <h3>Rewards</h3>
-                <p class="future-feature">
-                    Customer rewards information coming soon.
-                </p>
-                <!-- TODO: Add customer rewards when this feature is developed. -->
+                <p class="reward-count" id="rewardCount">--/10</p>
+                <div class="progress-track" role="progressbar"
+                     aria-label="Consent form reward progress"
+                     aria-valuemin="0" aria-valuemax="10" aria-valuenow="0"
+                     id="rewardProgress">
+                    <div class="progress-fill" id="rewardProgressFill"></div>
+                </div>
             </section>
 
-            <!-- Customers can access their service consent forms. -->
+            <!-- customers can view their consent forms here -->
             <section class="dashboard-card">
                 <h3>Consent Forms</h3>
-                <p>
-                    Complete the consent form for your
-                    upcoming massage or head and scalp treatment.
-                </p>
+                <p>View your submitted consent forms.</p>
 
-                <!-- Link to the head and scalp consent form. -->
+                <!-- link to the head and scalp consent form -->
                 <a href="/consent.html" class="button">
                     HEAD &amp; SCALP FORM
                 </a>
 
-                <!-- Link to the massage therapy consent form. -->
+                <!-- link to the massage consent form -->
                 <a href="/massage-consent.html" class="button">
                     MASSAGE FORM
                 </a>
             </section>
 
-            <!-- Employee/admin section. -->
-            <!-- TODO: Implement employee login and administration permissions. -->
-            <!-- Employee access is not currently available. -->
+            <!-- employee/admin section -->
+            <section class="dashboard-card">
+                <h3>Something else here</h3>
+                <p>Not sure what yet.</p>
+            </section>
 
         </div>
 
-        <!-- Back to homepage. -->
+        <!-- link back to the homepage -->
         <br>
-        <a href="/" class="button">Return to Homepage</a>
+        <a href="/" class="button">Return to Home</a>
 
     </main>
 
-    <!-- Display the website footer. -->
+    <!-- website footer -->
     <footer>
         <p>EVERWELL WELLNESS</p>
         <p>Feel Better. Be Better.</p>
     </footer>
+
+    <script>
+        // load the customer's account details and saved consent count.
+        async function loadDashboard() {
+            const accountDetails = document.getElementById("accountDetails");
+            const rewardCount = document.getElementById("rewardCount");
+            const progress = document.getElementById("rewardProgress");
+            const progressFill = document.getElementById("rewardProgressFill");
+
+            // load account information.
+            try {
+                const accountResponse = await fetch("/api/me", {
+                    credentials: "same-origin"
+                });
+
+                if (!accountResponse.ok) {
+                    throw new Error("Could not load account information. Status: " + accountResponse.status);
+                }
+
+                const account = await accountResponse.json();
+                const fullName = `${account.firstName || ""} ${account.lastName || ""}`.trim();
+
+                accountDetails.innerHTML = "";
+
+                const details = [
+                    ["Customer ID", account.id],
+                    ["Name", fullName],
+                    ["Email", account.email]
+                ];
+
+                details.forEach(([label, value]) => {
+                    const paragraph = document.createElement("p");
+                    const strong = document.createElement("strong");
+
+                    strong.textContent = label + ": ";
+                    paragraph.appendChild(strong);
+                    paragraph.appendChild(document.createTextNode(value || "Not available"));
+
+                    accountDetails.appendChild(paragraph);
+                });
+
+            } catch (error) {
+                console.error("Account information error:", error);
+                accountDetails.innerHTML = "<p class=\"dashboard-message\">Account information could not be loaded.</p>";
+            }
+
+            // load rewards separately so an error here does not hide account information.
+            try {
+                const consentResponse = await fetch("/api/consents", {
+                    credentials: "same-origin"
+                });
+
+                if (!consentResponse.ok) {
+                    throw new Error("Could not load rewards progress. Status: " + consentResponse.status);
+                }
+
+                const consentData = await consentResponse.json();
+                const count = Number(consentData.count) || 0;
+                const progressValue = Math.min(count, 10);
+
+                rewardCount.textContent = `${count}/10`;
+                progressFill.style.width = `${progressValue * 10}%`;
+                progress.setAttribute("aria-valuenow", progressValue);
+
+            } catch (error) {
+                console.error("Rewards progress error:", error);
+                rewardCount.textContent = "--/10";
+                progressFill.style.width = "0%";
+                progress.setAttribute("aria-valuenow", 0);
+            }
+        }
+
+        loadDashboard();
+    </script>
 
 </body>
 </html>

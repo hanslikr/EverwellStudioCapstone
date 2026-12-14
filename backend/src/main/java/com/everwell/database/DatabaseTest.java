@@ -1,7 +1,13 @@
 
+//Sources/guides utilized:
+// https://docs.oracle.com/en/java/javase/17/docs/api/java.sql/java/sql/Connection.html
+// https://docs.oracle.com/javase/tutorial/essential/exceptions/tryResourceClose.html
+// https://docs.oracle.com/en/java/javase/17/docs/api/java.sql/java/sql/SQLException.html
+// https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/ClassNotFoundException.html
+
 package com.everwell.database;
 
-// Import the classes needed to work with the database connection.
+// imports the classes needed to work with the db connection.
 import java.sql.Connection;
 import java.sql.SQLException;
 
@@ -9,8 +15,8 @@ public class DatabaseTest {
 
     public static void main(String[] args) {
 
-        // Try to connect to the Everwell database.
-        // The connection automatically closes when the test is finished.
+        // try to connect to the Everwell db.
+        // the connection automatically closes when the test is finished.
         try (Connection connection = DatabaseConnection.getConnection()) {
 
             // If the connection works, display a confirmation message.
@@ -20,7 +26,7 @@ public class DatabaseTest {
 
         } catch (SQLException | ClassNotFoundException e) {
 
-            // If something goes wrong, display the error.
+            // if something is to goes wrong, display the problem/error
             System.out.println("Database connection failed.");
             e.printStackTrace();
         }

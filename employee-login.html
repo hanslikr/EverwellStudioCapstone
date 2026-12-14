@@ -1,0 +1,56 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Everwell | Employee Login</title>
+    <style>
+        * { box-sizing: border-box; }
+        body { margin: 0; font-family: Arial, sans-serif; background: #f7f4ed; color: #3f463b; }
+        header { text-align: center; padding: 28px 20px; }
+                /* keep the Everwell logo the same size throughout the website. */
+        header img {display: block; width: min(360px, 88vw);height: auto;margin: 0 auto; }
+        main { max-width: 420px; margin: 55px auto; padding: 30px; background: #eeeadf; border: 1px solid #ddd3c1; }
+        h1 { font-family: Georgia, serif; font-weight: normal; text-align: center; color: #46513f; }
+        label { display: block; margin-top: 18px; }
+        input { width: 100%; padding: 12px; margin-top: 6px; border: 1px solid #c9c0ad; }
+        button { width: 100%; margin-top: 25px; padding: 13px; background: #59664e; color: white; border: 0; cursor: pointer; }
+        #message { text-align: center; }
+        a { display: block; text-align: center; margin-top: 20px; color: #46513f; }
+    </style>
+</head>
+<body>
+    <header><img src="/images/logo.png" alt="Everwell Wellness"></header>
+    <main>
+        <h1>Employee Login</h1>
+        <form id="employeeLoginForm">
+            <label for="email">Email Address</label>
+            <input type="email" id="email" name="email" required>
+
+            <label for="password">Password</label>
+            <input type="password" id="password" name="password" required>
+
+            <button type="submit">SIGN IN</button>
+            <p id="message"></p>
+        </form>
+        <a href="/">Return to Homepage</a>
+    </main>
+    <script>
+        document.getElementById("employeeLoginForm").addEventListener("submit", async function(event) {
+            event.preventDefault();
+
+            const response = await fetch("/employee-login", {
+                method: "POST",
+                body: new URLSearchParams(new FormData(this))
+            });
+
+            if (response.ok) {
+                window.location.href = "/employee-dashboard.html";
+            } else {
+                document.getElementById("message").textContent = await response.text();
+            }
+        });
+    </script>
+</body>
+</html>

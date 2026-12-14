@@ -1,5 +1,15 @@
 // Class to register customers using their name, email, date of birth, and password.
-// The password will be hashed before it is stored in the database.
+
+//class for registering customers
+// PW's are now being hashed before storage in MySQL db.
+
+// sources/guides used:
+// https://docs.oracle.com/en/java/javase/17/docs/api/java.sql/java/sql/Connection.html
+// https://docs.oracle.com/en/java/javase/17/docs/api/java.sql/java/sql/PreparedStatement.html
+// https://docs.oracle.com/en/java/javase/17/docs/api/java.sql/java/sql/SQLException.html
+// https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/time/LocalDate.html
+// https://docs.oracle.com/javase/tutorial/essential/exceptions/tryResourceClose.html
+// https://github.com/jeremyh/jBCrypt
 
 package com.everwell.database;
 
@@ -31,6 +41,7 @@ public class CustomerRegistration {
         // connect to db and and prepare the SQL statement.
         try (Connection connection = DatabaseConnection.getConnection();
                 PreparedStatement statement = connection.prepareStatement(sql)) {
+
             // Add the customer information to the SQL statement.
             statement.setString(1, firstName);
             statement.setString(2, lastName);

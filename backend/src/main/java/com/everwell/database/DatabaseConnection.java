@@ -1,3 +1,4 @@
+
 /*
  * Sources and guides utilized:
  * https://docs.oracle.com/javase/tutorial/jdbc/basics/connecting.html
@@ -14,7 +15,7 @@ import java.sql.SQLException;
 
 public class DatabaseConnection {
 
-    // URL to identify MySQL server, port, and database.
+    // URL to identify the MySQL server, port and database.
     private static final String URL = "jdbc:mysql://localhost:3307/everwell_wellness";
 
     // MySQL username for accessing the database.
@@ -27,6 +28,12 @@ public class DatabaseConnection {
     // creates the connection and available to other classes.
     // SQLException is thrown if the connection is not successful.
     public static Connection getConnection() throws SQLException, ClassNotFoundException {
+
+        // make sure the database password is available.
+        if (PASSWORD == null || PASSWORD.isBlank()) {
+            throw new SQLException("DB_PASSWORD environment variable is not set.");
+        }
+
         Class.forName("com.mysql.cj.jdbc.Driver");
         return DriverManager.getConnection(URL, USER, PASSWORD);
     }

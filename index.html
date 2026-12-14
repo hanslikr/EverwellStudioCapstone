@@ -1,9 +1,7 @@
 <!-- Sources/guides I used:
 https://developer.mozilla.org/en-US/docs/Learn_web_development/Extensions/Forms/Sending_forms_through_JavaScript
 https://developer.mozilla.org/en-US/docs/Web/API/HTMLFormElement/submit_event
-https://developer.mozilla.org/en-US/docs/Web/API/Fetch_API/Using_Fetch
-
-I used JavaScript to submit the registration and login forms without refreshing the page. The forms send the customer information to the Java backend. The backend checks the information and communicates with the MySQL database. The page displays a message when the request is successful or if there is an error.-->
+https://developer.mozilla.org/en-US/docs/Web/API/Fetch_API/Using_Fetch-->
 
 <!DOCTYPE html>
 <html lang="en">
@@ -31,6 +29,14 @@ I used JavaScript to submit the registration and login forms without refreshing 
             text-align: center;
             padding: 30px 20px 25px;
             background-color: #f7f4ed;
+        }
+
+        /* keep the Everwell logo the same size throughout the website. */
+        header img {
+            display: block;
+            width: min(360px, 88vw);
+            height: auto;
+            margin: 0 auto;
         }
 
         header h1 {
@@ -71,7 +77,6 @@ I used JavaScript to submit the registration and login forms without refreshing 
             color: #a88b58;
         }
 
-        /* Main welcome section with the eucalyptus background. */
         .hero {
             min-height: 460px;
             display: flex;
@@ -102,7 +107,7 @@ I used JavaScript to submit the registration and login forms without refreshing 
             color: #50594b;
         }
 
-        /* Keep the sections looking consistent. */
+        /* keep the sections looking consistent. */
         section {
             padding: 55px 20px;
             text-align: center;
@@ -225,17 +230,24 @@ I used JavaScript to submit the registration and login forms without refreshing 
             section {
                 padding: 40px 15px;
             }
+
+            /* size and center the website logo */
+            .site-logo {
+                display: block;
+                width: 240px;
+                max-width: 90%;
+                height: auto;
+                margin: 0 auto;
+            }
         }
     </style>
 </head>
 
 <body>
-
-    <!-- Homepage heading and slogan. -->
-    <!-- TODO Everwell Logo for header -->
+    <!-- DONE Everwell Logo for header -->
+    <!-- logo created  -->
     <header>
-        <h1>EVERWELL</h1>
-        <p>W E L L N E S S</p>
+        <img src="images/logo.png" alt="Everwell Wellness">
     </header>
 
     <!-- Links to the main parts of the website. -->
@@ -246,21 +258,23 @@ I used JavaScript to submit the registration and login forms without refreshing 
         <a href="#login">CUSTOMER LOGIN</a>
         <a href="#registration">CREATE ACCOUNT</a>
         <a href="/dashboard.html">DASHBOARD</a>
+        <a href="/employee-login">EMPLOYEE LOGIN</a>
     </nav>
 
     <main>
 
-        <!-- Welcome section and introduction to Everwell. -->
+        <!-- Welcome section on homepage -->
         <section class="hero">
             <div class="hero-content">
-                <h2>Your Space to Unwind.</h2>
+                <h2>Your Partners in Wellness.</h2>
                 <p>Feel Better. Be Better.</p>
-                <p>A place to slow down, relax, and make time for your well-being.</p>
+                <p>Wellness looks different for everyone. We're here for all of it.</p>
+        <p>A welcoming space to slow down, unwind, and make time for yourself.</p>
                 <a href="#services" class="button">EXPLORE OUR SERVICES</a>
             </div>
         </section>
 
-        <!-- The two main service categories offered at Everwell. -->
+        <!--SERVICES -->
         <section id="services">
             <h2>Our Services</h2>
             <p class="section-intro">
@@ -302,8 +316,7 @@ I used JavaScript to submit the registration and login forms without refreshing 
         <section>
             <h2>Customer Accounts &amp; Rewards</h2>
             <p class="section-intro">
-                Create an account to keep your customer information in one place,
-                view your visit history, and keep track of your rewards.
+                Create an account to view your visit history and keep track of your rewards.
             </p>
 
             <!-- Link to the dashboard. -->
@@ -376,7 +389,7 @@ I used JavaScript to submit the registration and login forms without refreshing 
         <section>
             <h2>The Everwell Apothecary</h2>
             <p class="section-intro">
-                Explore wellness products selected to complement your time at Everwell.
+                Explore wellness products used in your services at Everwell.
             </p>
         </section>
 

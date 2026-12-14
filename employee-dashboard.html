@@ -1,0 +1,413 @@
+
+<!-- sources/guides used:
+https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Structuring_content/Basic_HTML_syntax
+https://developer.mozilla.org/en-US/docs/Glossary/Semantics
+https://developer.mozilla.org/en-US/docs/Web/HTML/Element/a
+https://www.w3schools.com/html/html_headings.asp
+https://www.w3schools.com/html/html5_semantic_elements.asp
+https://www.supersummary.com/when-broken-glass-floats/symbols-and-motifs/ (lotus)
+https://developer.mozilla.org/en-US/docs/Web/API/Fetch_API/Using_Fetch
+-->
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <!-- set up the page and browser settings -->
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- page title -->
+    <title>Everwell Employee Dashboard</title>
+
+    <style>
+        /* DONE all the colors and txt boxes match */
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background-color: #f7f4ed;
+            color: #3f463b;
+            line-height: 1.6;
+        }
+
+        /* style the heading and logo area */
+        header {
+            text-align: center;
+            padding: 35px 20px 25px;
+            background-color: #f7f4ed;
+        }
+
+        header h1 {
+            margin: 0;
+            font-family: Georgia, serif;
+            font-size: 38px;
+            letter-spacing: 7px;
+            font-weight: normal;
+            color: #46513f;
+        }
+
+        header p {
+            margin: 5px 0 0;
+            color: #a88b58;
+            letter-spacing: 5px;
+            font-size: 12px;
+        }
+
+        /* DONE set up the navigation links */
+        nav {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 25px;
+            padding: 15px;
+            border-top: 1px solid #e3dccd;
+            border-bottom: 1px solid #e3dccd;
+        }
+
+        nav a {
+            color: #46513f;
+            text-decoration: none;
+            font-size: 12px;
+            letter-spacing: 1px;
+        }
+
+        /* change the link color when the mouse is over it */
+        nav a:hover {
+            color: #a88b58;
+        }
+
+        /* set the width and spacing for the main dashboard content */
+        main {
+            max-width: 1000px;
+            margin: 40px auto;
+            padding: 0 20px;
+        }
+
+        /* style for the welcome section */
+        .welcome {
+            text-align: center;
+            padding: 35px 20px;
+            background-color: #eeeadf;
+            border: 1px solid #ddd3c1;
+            margin-bottom: 30px;
+        }
+
+        .welcome h2 {
+            font-family: Georgia, serif;
+            font-size: 32px;
+            font-weight: normal;
+            color: #46513f;
+            margin-top: 0;
+        }
+
+        /* display the dashboard sections next to each other */
+        .dashboard-container {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 20px;
+        }
+
+        /* style each dashboard section */
+        .dashboard-card {
+            background-color: #eeeadf;
+            border: 1px solid #ddd3c1;
+            padding: 25px;
+            width: 270px;
+            min-height: 300px;
+            text-align: center;
+        }
+
+        .dashboard-card h3 {
+            font-family: Georgia, serif;
+            font-size: 22px;
+            font-weight: normal;
+            color: #46513f;
+        }
+
+        .dashboard-card p {
+            font-size: 14px;
+        }
+
+        /* decorative lotus card */
+        .lotus-card {
+            padding: 15px;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* keep the lotus image inside its card */
+        .lotus-card img {
+            display: block;
+            width: 100%;
+            height: 260px;
+            max-width: 100%;
+            object-fit: contain;
+        }
+
+        /* show employee information */
+        .account-details {
+            text-align: left;
+            margin-top: 20px;
+        }
+
+        .account-details p {
+            margin: 10px 0;
+            overflow-wrap: anywhere;
+        }
+
+        .account-details strong {
+            color: #46513f;
+        }
+
+        .dashboard-message {
+            color: #7a776d;
+            font-size: 13px !important;
+        }
+
+        /* style the buttons and links */
+        .button {
+            display: inline-block;
+            padding: 11px 22px;
+            margin: 8px;
+            background-color: #59664e;
+            color: white;
+            text-decoration: none;
+            border: none;
+            cursor: pointer;
+            font-size: 12px;
+            letter-spacing: 1px;
+        }
+
+        /* change the button color when the mouse is over it */
+        .button:hover {
+            background-color: #414c39;
+        }
+
+        /* style the customer directory */
+        .customer-directory {
+            display: none;
+            margin-top: 30px;
+            padding: 25px;
+            background-color: #eeeadf;
+            border: 1px solid #ddd3c1;
+        }
+
+        .customer-directory h3 {
+            font-family: Georgia, serif;
+            font-size: 26px;
+            font-weight: normal;
+            color: #46513f;
+            text-align: center;
+        }
+
+        .customer-entry {
+            padding: 15px;
+            margin: 10px 0;
+            background-color: #f7f4ed;
+            border: 1px solid #ddd3c1;
+            overflow-wrap: anywhere;
+        }
+
+        .customer-entry p {
+            margin: 4px 0;
+            font-size: 14px;
+        }
+
+        /* style the footer at the bottom of the page */
+        footer {
+            text-align: center;
+            padding: 25px;
+            margin-top: 50px;
+            background-color: #46513f;
+            color: #f7f4ed;
+            font-size: 13px;
+        }
+
+        /* make the dashboard easier to view on smaller screens */
+        @media (max-width: 600px) {
+            header h1 {
+                font-size: 29px;
+                letter-spacing: 4px;
+            }
+
+            .welcome h2 {
+                font-size: 26px;
+            }
+
+            .dashboard-card {
+                width: 100%;
+            }
+
+            /* size and center the website logo */
+            .site-logo {
+                display: block;
+                width: 240px;
+                max-width: 90%;
+                height: auto;
+                margin: 0 auto;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- logo created -->
+    <header>
+        <img src="images/logo.png" alt="Everwell Wellness">
+    </header>
+
+    <!-- navigation links for the employee dashboard -->
+    <nav>
+        <a href="/">HOME</a>
+        <a href="/employee-dashboard.html">EMPLOYEE DASHBOARD</a>
+        <a href="/logout">LOG OUT</a>
+    </nav>
+
+    <main>
+
+        <!-- welcome message for the employee -->
+        <section class="welcome">
+            <h2>Everwell Employee Dashboard</h2>
+            <p>
+                EMPLOYEES ONLY
+                Access the website and customer consent forms from here.
+            </p>
+        </section>
+
+        <div class="dashboard-container">
+
+            <!-- employee information -->
+            <section class="dashboard-card">
+                <h3>Employee Access</h3>
+                <div class="account-details">
+                    <p><strong>Account:</strong> Employee</p>
+                    <p>Successfully signed in.</p>
+                </div>
+            </section>
+
+            <!-- decorative lotus card -->
+            <section class="dashboard-card lotus-card">
+                <img src="images/lotus.jpg" alt="lotus flower drawing">
+            </section>
+
+            <!-- employee website access -->
+            <section class="dashboard-card">
+                <h3>Website</h3>
+                <br>
+                <!-- link to the main website -->
+                <a href="/" class="button">VIEW WEBSITE</a>
+            </section>
+
+            <!-- employee access to customer consent forms -->
+            <section class="dashboard-card">
+                <h3>Customer Consent Forms</h3>
+                <p>Access the consent forms used for Everwell services.</p>
+
+                <!-- link to the head and scalp consent form -->
+                <a href="/consent.html" class="button">
+                    HEAD &amp; SCALP FORM
+                </a>
+
+                <!-- link to the massage consent form -->
+                <a href="/massage-consent.html" class="button">
+                    MASSAGE FORM
+                </a>
+            </section>
+
+            <!-- employee access to customer records -->
+            <section class="dashboard-card">
+                <h3>Customer Directory</h3>
+                <p>View registered Everwell customers and their account information.</p>
+
+                <!-- button to display registered customers -->
+                <button type="button" class="button" onclick="loadCustomers()">
+                    VIEW CUSTOMERS
+                </button>
+            </section>
+
+        </div>
+
+        <!-- display customer records -->
+        <section id="customerDirectory" class="customer-directory">
+            <h3>Customer Directory</h3>
+            <p id="customerMessage" class="dashboard-message">
+                Customer information will appear here.
+            </p>
+            <div id="customerList"></div>
+        </section>
+
+        <!-- link back to the homepage -->
+        <br>
+        <a href="/" class="button">Return to Home</a>
+
+    </main>
+
+    <!-- website footer -->
+    <footer>
+        <p>EVERWELL WELLNESS</p>
+        <p>Feel Better. Be Better.</p>
+    </footer>
+
+    <script>
+        // load the registered customer list for employees.
+        async function loadCustomers() {
+            const directory = document.getElementById("customerDirectory");
+            const message = document.getElementById("customerMessage");
+            const list = document.getElementById("customerList");
+
+            directory.style.display = "block";
+            message.textContent = "Loading customers...";
+            list.replaceChildren();
+
+            try {
+                const response = await fetch("/api/employee/customers");
+
+                if (!response.ok) {
+                    message.textContent = "Could not load customers. Please make sure you are logged in.";
+                    return;
+                }
+
+                const customers = await response.json();
+
+                if (customers.length === 0) {
+                    message.textContent = "No customers have registered yet.";
+                    return;
+                }
+
+                message.textContent = "Registered customers: " + customers.length;
+
+                customers.forEach(customer => {
+                    const entry = document.createElement("div");
+                    entry.className = "customer-entry";
+
+                    const name = document.createElement("p");
+                    name.textContent = customer.firstName + " " + customer.lastName;
+
+                    const email = document.createElement("p");
+                    email.textContent = "Email: " + customer.email;
+
+                    const dob = document.createElement("p");
+                    dob.textContent = "Date of Birth: " + (customer.dateOfBirth || "Not provided");
+
+                    entry.appendChild(name);
+                    entry.appendChild(email);
+                    entry.appendChild(dob);
+
+                    list.appendChild(entry);
+                });
+
+            } catch (error) {
+                message.textContent = "Unable to connect to the server.";
+            }
+        }
+    </script>
+
+</body>
+</html>
